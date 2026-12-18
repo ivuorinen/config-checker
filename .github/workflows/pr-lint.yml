@@ -48,7 +48,7 @@ jobs:
           corepack enable
 
       - name: Yarn Lock Changes
-        uses: Simek/yarn-lock-changes@59f47ee499424d2c2437c5aebf863b5c6d50a5bc # v0.14.1
+        uses: Simek/yarn-lock-changes@45e7c5a98943db4a658c9ff16cda843677bf9983 # v0.15.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
         env:
