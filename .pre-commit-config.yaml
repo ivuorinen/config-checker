@@ -23,7 +23,7 @@ repos:
   # style here because it is the one that runs in CI.
 
   - repo: https://github.com/editorconfig-checker/editorconfig-checker
-    rev: v4.0.2
+    rev: v4.1.0
     hooks:
       - id: editorconfig-checker
 
