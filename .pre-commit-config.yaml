@@ -62,6 +62,13 @@ repos:
 
   - repo: local
     hooks:
+      - id: eslint
+        name: eslint
+        entry: eslint
+        language: node # stated so Renovate updates additional_dependencies
+        types: [javascript]
+        additional_dependencies: ["eslint@10.17.0", "@eslint/js@10.0.1"]
+
       - id: generate-config-table
         name: Regenerate README config table
         entry: node helpers/generate-md-table.js

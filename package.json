@@ -35,17 +35,10 @@
   "scripts": {
     "test": "node ./__tests__/config-checker.test.js",
     "generate-table": "node ./helpers/generate-md-table.js",
-    "generate-table:check": "node ./helpers/generate-md-table.js --check",
-    "semantic-release": "semantic-release"
+    "generate-table:check": "node ./helpers/generate-md-table.js --check"
   },
   "bugs": {
     "url": "https://github.com/ivuorinen/config-checker/issues"
   },
-  "packageManager": "yarn@4.19.0",
-  "devDependencies": {
-    "@ivuorinen/eslint-config": "^2.0.0",
-    "@ivuorinen/semantic-release-config": "^3.0.0",
-    "eslint": "^10.13.0",
-    "semantic-release": "^26.0.0"
-  }
+  "packageManager": "yarn@4.19.0"
 }

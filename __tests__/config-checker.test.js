@@ -1,5 +1,3 @@
-/* eslint no-console: "off" -- CLI app that gives users feedback */
-
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");

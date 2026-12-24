@@ -1,4 +1,39 @@
 {
-  "extends": ["@ivuorinen/semantic-release-config"],
-  "branches": ["main"]
+  "branches": ["main"],
+  "plugins": [
+    [
+      "@semantic-release/commit-analyzer",
+      {
+        "preset": "conventionalcommits",
+        "releaseRules": [
+          { "breaking": true, "type": "chore", "scope": "deps", "release": "major" },
+          { "type": "chore", "scope": "deps", "release": "patch" },
+          { "type": "chore", "scope": "actions", "release": false }
+        ]
+      }
+    ],
+    [
+      "@semantic-release/release-notes-generator",
+      {
+        "preset": "conventionalcommits",
+        "presetConfig": {
+          "types": [
+            { "type": "feat", "section": "Features" },
+            { "type": "fix", "section": "Bug Fixes" },
+            { "type": "perf", "section": "Performance" },
+            { "type": "revert", "section": "Reverts" },
+            { "type": "chore", "section": "Maintenance" },
+            { "type": "docs", "hidden": true, "effect": "hidden" },
+            { "type": "style", "hidden": true, "effect": "hidden" },
+            { "type": "refactor", "hidden": true, "effect": "hidden" },
+            { "type": "test", "hidden": true, "effect": "hidden" },
+            { "type": "build", "hidden": true, "effect": "hidden" },
+            { "type": "ci", "hidden": true, "effect": "hidden" }
+          ]
+        }
+      }
+    ],
+    "@semantic-release/npm",
+    "@semantic-release/github"
+  ]
 }
