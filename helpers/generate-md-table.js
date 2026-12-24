@@ -1,5 +1,3 @@
-/* eslint no-console: "off", n/no-process-exit: "off" -- CLI helper */
-
 const fs = require("node:fs");
 const path = require("node:path");
 const process = require("node:process");
