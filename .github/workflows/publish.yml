@@ -56,38 +56,15 @@ jobs:
           registry-url: "https://registry.npmjs.org"
           scope: "@ivuorinen"
 
-      - name: Enable corepack
-        shell: bash
-        # Node 25+ no longer bundles corepack and .nvmrc is past that, so install
-        # one — version-pinned, with install scripts disabled, in the job that
-        # holds the release credentials. Renovate has no manager for versions
-        # inside `run:`, so bump this by hand when corepack releases.
-        # zizmor: ignore[adhoc-packages] a global tool has no lockfile; pinned and --ignore-scripts
-        run: |
-          if [ "$(node -p 'parseInt(process.versions.node, 10)')" -ge 25 ]; then
-            npm install -g --ignore-scripts corepack@0.35.0
-          fi
-          corepack enable
-
-      - name: Cache Node Modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        # .nvmrc moves independently of yarn.lock, so both are in the key.
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('.nvmrc', '**/yarn.lock') }}
-
-      # Unconditional and immutable: skipping the install on a cache hit would
-      # release against a tree that no longer matches the manifest, and
-      # --immutable fails the release if yarn.lock would change. Against a
-      # restored node_modules it relinks rather than refetches.
-      # --mode=skip-build keeps dependency install scripts from running in the
-      # job that can publish.
-      - name: Install Dependencies
-        shell: bash
-        run: yarn install --immutable --mode=skip-build
-
       - name: Semantic Release
         uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
+        with:
+          # This action runs semantic-release 25, which does not ship the
+          # conventionalcommits preset that .releaserc.json names; preset 10
+          # needs the changelog writer of semantic-release 26. Remove this input
+          # when the action moves to 26, which bundles the preset. Renovate does
+          # not track it.
+          extra_plugins: conventional-changelog-conventionalcommits@9.3.1
         env:
           # No NPM_TOKEN: @semantic-release/npm publishes via OIDC Trusted
           # Publishing using the id-token: write permission above.
