@@ -63,7 +63,10 @@ jobs:
           # conventionalcommits preset that .releaserc.json names; preset 10
           # needs the changelog writer of semantic-release 26. Remove this input
           # when the action moves to 26, which bundles the preset. Renovate does
-          # not track it.
+          # not track it. The hidden types in .releaserc.json carry both keys so
+          # that either preset hides them: 9 reads `hidden`, 10 reads `effect`.
+          # The rules are copied from @ivuorinen/semantic-release-config, not
+          # extended from it, because that package depends on this one.
           extra_plugins: conventional-changelog-conventionalcommits@9.3.1
         env:
           # No NPM_TOKEN: @semantic-release/npm publishes via OIDC Trusted
