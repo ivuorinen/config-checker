@@ -36,24 +36,6 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           persist-credentials: false # later steps use their own GITHUB_TOKEN env, not persisted git creds
 
-      - name: Enable corepack
-        shell: bash
-        # No setup-node here, so this runs on the runner image's Node; Node 25+
-        # no longer bundles corepack. Version-pinned, install scripts disabled.
-        # zizmor: ignore[adhoc-packages] a global tool has no lockfile; pinned and --ignore-scripts
-        run: |
-          if [ "$(node -p 'parseInt(process.versions.node, 10)')" -ge 25 ]; then
-            npm install -g --ignore-scripts corepack@0.35.0
-          fi
-          corepack enable
-
-      - name: Yarn Lock Changes
-        uses: Simek/yarn-lock-changes@45e7c5a98943db4a658c9ff16cda843677bf9983 # v0.15.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Run PR Lint
         # https://github.com/ivuorinen/actions
         uses: ivuorinen/actions/pr-lint@ac069ff8c0298d1c84dc73681cc6d7b58ec6184b # v2026.07.15
